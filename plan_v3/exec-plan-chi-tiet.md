@@ -566,7 +566,26 @@ config name), recorded in ADR-0015 itself. Same split as Task 15: (a) touches `a
   checks need `make`/POSIX paths, 1 editable-overlay path check, the 550-vs-1800 case count); the
   `needs git and make` tests are skipped here, so `make ci` on Linux is the check that covers them.
   `ruff check` and `ruff format --check` clean on `guard_env.py` and `test_mailguard_pin.py`.
-- Left: push (owner), `make ci` on a Linux checkout; 7.34 is not started.
+- Pushed as `refactor/guard-v3-1` (2026-12-06; GitHub CI runs only for `main`/`master` pushes and PRs,
+  so it did not run). Linux check in WSL2 Ubuntu (make 4.4.1, uv 0.13.13, Docker 29.9.3), fresh
+  clone of `refactor/guard-v3-1` at `208aa58` in `~/amg-ci`:
+  - `make mailguard-worktree`: `ok AgentMailGuard subtree ... @ e2b3b5a5508832cc...` (the new pin).
+  - `make fmt-check`: 1 file, `evaluation/mailguard_bench/cases.py`, not touched by 7.35 (576 formatted).
+  - `make lint`: ruff clean; mypy 3 errors in `tests/unit/test_mailguard_expanded_cases.py`
+    (missing return annotations), not touched by 7.35; 569 files checked.
+  - `make test-unit`: 4009 passed, 74 skipped, 1 failed (`test_kit_docs` 550 vs 1800, pre-existing).
+  - `make mailguard-unit` (guard on the import path, `MAILGUARD_COMMIT=e2b3b5a`): the same single
+    failure; every pin, layout, make-target and doctor test that Windows could not run passes.
+  - `services.api.openapi --check`: pass.
+  - `make test-integration`/`test-e2e`: not concluded. They need Postgres/RabbitMQ/MinIO; the
+    compose stack holds the CI ports, so a run against it (isolated `rag_email_test` vhost and
+    database, `tests/integration/isolation.py`) was started and passed its first ~170 tests with a
+    few failures, then two overlapping starts of the same script spoiled the logs. To finish:
+    see the commands in this task's hand-off (owner-run in the Ubuntu window).
+  The three pre-existing findings (cases.py format, test_mailguard_expanded_cases.py types,
+  test_kit_docs case count) come from commits 790accb/0bc439d (dataset expansion) and are outside
+  task 7.35; they are not fixed here.
+- Left: the integration/e2e result; 7.34 is not started.
 
 ## (c) Verification commands (Windows)
 
