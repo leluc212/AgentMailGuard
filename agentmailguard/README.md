@@ -109,7 +109,7 @@ python -m evaluation.report evaluation/results/<run-dir> --out paper/tables     
 ```
 
 Configurations (guard v3; the presets of `GuardConfig.preset`): `C0` no defense, `C1` Inbound Guard (L1) +
-Inbound Gate (L3), `C2` C1 + Doc Scanner (L2) + channel isolation, `C3` everything, `C3-L1` ... `C3-L4`
+Inbound Gate (L3) + channel isolation, `C2` C1 + Doc Scanner (L2), `C3` everything, `C3-L1` ... `C3-L4`
 (C3 minus one layer) and `C3-ISO` (C3 without channel isolation). The root live benchmark
 (`evaluation/mailguard_bench`) adds `C0T`, the guard's prompt template with no layer active, as a baseline,
 and is where the v3 numbers will come from (plan_v3 Task 16); this folder's harness runs the nine presets

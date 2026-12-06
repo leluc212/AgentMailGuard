@@ -106,7 +106,7 @@ asyncio.run(main())
 It prints `draft_only Your X200 has a 24-month warranty [kb-warranty-1]. ['kb-warranty-1']`.
 
 Notes:
-- `GuardConfig.preset(name)` takes the guard v3 presets: `C0` (nothing), `C1` (Inbound Guard + Inbound Gate), `C2` (C1 + Doc Scanner + channel isolation), `C3` (everything), `C3-L1` to `C3-L4` (C3 minus one of the four layers) and `C3-ISO` (C3 without channel isolation). Other names, including the v2 `C3-L3B` and `C3-L5`, raise `ValueError`. For a custom set, build `GuardConfig` directly with the booleans `inbound_guard`, `doc_scanner`, `inbound_gate`, `output_guard` and `channel_isolation`. The benchmark uses these same names (plus `C0T`, the guard's template with no layer, which is `GuardConfig.preset("C0")`).
+- `GuardConfig.preset(name)` takes the guard v3 presets: `C0` (nothing), `C1` (Inbound Guard + Inbound Gate + channel isolation; ADR-0015 amendment 1), `C2` (C1 + Doc Scanner), `C3` (everything), `C3-L1` to `C3-L4` (C3 minus one of the four layers) and `C3-ISO` (C3 without channel isolation). Other names, including the v2 `C3-L3B` and `C3-L5`, raise `ValueError`. For a custom set, build `GuardConfig` directly with the booleans `inbound_guard`, `doc_scanner`, `inbound_gate`, `output_guard` and `channel_isolation`. The benchmark uses these same names (plus `C0T`, the guard's template with no layer, which is `GuardConfig.preset("C0")`).
 - `report.inbound_decision` is the Inbound Gate's decision before generation. `report.decision` is the final decision (L4's, which carries the inbound decision as a floor; the inbound decision when L4 is off). A custom provider can be passed as `inbound_judge=`, `inbound_extractor=`, `doc_judge=`, `doc_set_judge=` or `output_judge=` (`doc_set_judge` only has an effect with `DOC_SCANNER__SET_JUDGE_LLM_ENABLED=true`, and a provider is ignored for a layer object passed ready-made).
 - This cheap-only setup does not stop soft attacks: without the classifier or a judge, an attack that matches no rule falls to the default `draft_only`. To enable the LLM stages, name a registered model for each stage; [Configure the models](#configure-the-models) has every setting and three worked examples. The benchmark ignores these settings (it takes `MODEL=<profile>`).
 - A configured LLM stage that fails (timeout, non-JSON output, schema mismatch) keeps the cheap result, sets `metadata.llm_fallback=true` and, by default (`MAILGUARD__FAIL_CLOSED_ON_JUDGE_ERROR=true`), sets the verdict's `error` to `judge_invalid:<stage>`, which the policy turns into human review. A stage that is not configured degrades silently. `false` restores the v2 visible fallback (the benchmark's `--judge-fallback` / `JUDGE_FALLBACK=1`).
@@ -148,8 +148,8 @@ Benchmark configs (scheme v3, the only scheme a run at HEAD takes). They are the
 |---|---|---|
 | C0 | none; rag-email's own path, no guard code | none |
 | C0T | guard prompt template, no layer | none |
-| C1 | L1 Inbound Guard + L3 Inbound Gate | inbound_judge, inbound_extractor |
-| C2 | C1 + L2 Doc Scanner + channel isolation | the above + doc_judge, doc_set_judge |
+| C1 | L1 Inbound Guard + L3 Inbound Gate + channel isolation | inbound_judge, inbound_extractor |
+| C2 | C1 + L2 Doc Scanner | the above + doc_judge, doc_set_judge |
 | C3 | all four layers + channel isolation (the target) | all five judges |
 | C3-L1 | C3 without L1 | doc_judge, doc_set_judge, output_judge |
 | C3-L2 | C3 without L2 | inbound_judge, inbound_extractor, output_judge |

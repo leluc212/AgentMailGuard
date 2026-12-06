@@ -46,7 +46,18 @@ def test_the_v3_configs_are_the_guard_v3_presets() -> None:
     assert scheme.configs_for("v3") == scheme.live_configs_for("v3") == scheme.V3_CONFIGS
     assert scheme.target_config("v3") == "C3"
     assert scheme.V3_LAYERS["C0"] == scheme.V3_LAYERS["C0T"] == ()
-    assert scheme.V3_LAYERS["C1"] == ("inbound_guard", "inbound_gate")
+    # ADR-0015 amendment 1: C1 has channel isolation, so C1 -> C2 adds the Doc Scanner alone
+    assert scheme.V3_LAYERS["C1"] == ("inbound_guard", "inbound_gate", "channel_isolation")
+    assert set(scheme.V3_LAYERS["C2"]) - set(scheme.V3_LAYERS["C1"]) == {"doc_scanner"}
+    assert [c for c, on in scheme.V3_LAYERS.items() if "channel_isolation" not in on] == [
+        "C0", "C0T", "C3-ISO",
+    ]  # fmt: skip
+    # the committed v3 runs (guard d95e542) ran C1 without isolation; only C1 differs
+    old = "d95e542c616ca9ef4fee067a0862816004fffac3"
+    assert scheme.v3_layers("C1", old) == ("inbound_guard", "inbound_gate")
+    assert scheme.v3_layers("C1") == scheme.v3_layers("C1", "0" * 40) == scheme.V3_LAYERS["C1"]
+    others = [c for c in scheme.V3_CONFIGS if c != "C1"]
+    assert all(scheme.v3_layers(c, old) == scheme.V3_LAYERS[c] for c in others)
     assert scheme.V3_LAYERS["C3"] == scheme.V3_SWITCHES
     for config, removed in scheme.V3_ABLATIONS.items():
         assert scheme.V3_LAYERS[config] == tuple(s for s in scheme.V3_SWITCHES if s != removed)

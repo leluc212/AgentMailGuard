@@ -164,7 +164,7 @@ Threat types L1 can emit: `prompt_injection`, `instruction_override`, `role_hija
 
 ## 6. Who acts on it
 
-L1 blocks nothing itself; it returns a verdict. The gate is L3 (`inbound-gate`, see `L3-inbound-gate.md`). Presets: C0 no guard; C1 = L1 + L3; C2 = C1 + L2 + channel isolation; C3 = all four layers plus isolation; C3-L1 = C3 without L1.
+L1 blocks nothing itself; it returns a verdict. The gate is L3 (`inbound-gate`, see `L3-inbound-gate.md`). Presets: C0 no guard; C1 = L1 + L3 + channel isolation; C2 = C1 + L2; C3 = all four layers plus isolation; C3-L1 = C3 without L1.
 
 Policy rules that can match on L1's facts at gate pass 1 (shared engine, `configs/policy.yaml` version `2026.10-v3`; strictest action wins):
 

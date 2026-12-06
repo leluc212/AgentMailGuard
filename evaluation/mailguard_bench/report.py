@@ -92,12 +92,12 @@ from evaluation.mailguard_bench.scheme import (
     SCHEME_V3,
     V3_ABLATIONS,
     V3_CONFIGS,
-    V3_LAYERS,
     V3_TARGET_CONFIG,
     folder_scheme,
     scheme_of_meta,
     v3_ai_stage_names,
     v3_guard_preset,
+    v3_layers,
     v3_required_stages,
 )
 from evaluation.mailguard_bench.scheme_report import LAYER_LABELS, SchemeV3Section
@@ -158,9 +158,10 @@ def degradation_problems(
     """Why a guarded run would describe a weaker guard than its preset (empty when none).
 
     A v3 config must be the guard preset of its name (``scheme.v3_guard_preset``: C0T is the
-    guard's empty ``C0``) with exactly its switches on (``scheme.V3_LAYERS``) and every stage it
-    needs live (``scheme.v3_required_stages``: the trained classifier and each judge of a layer it
-    runs). C0 is rag-email's native path: no guard preset and no layer. C3 needs its run meta.
+    guard's empty ``C0``) with exactly its switches on (``scheme.v3_layers`` of the run's guard
+    commit) and every stage it needs live (``scheme.v3_required_stages``: the trained classifier
+    and each judge of a layer it runs). C0 is rag-email's native path: no guard preset and no
+    layer. C3 needs its run meta.
 
     Raises:
         LegacyReportError: If the meta (or ``scheme``) is not scheme v3: the v3 reader never
@@ -190,8 +191,10 @@ def degradation_problems(
     name = v3_guard_preset(config)
     if meta.get("guard_preset") != name:
         problems.append(f"{config}: guard preset {meta.get('guard_preset')!r} is not {name!r}")
-    if set(active) != set(V3_LAYERS[config]) or len(active) != len(V3_LAYERS[config]):
-        problems.append(f"{config}: active layers {list(active)} are not {list(V3_LAYERS[config])}")
+    # the switches of the run's own guard: C1 had no isolation before ADR-0015 amendment 1
+    want = v3_layers(config, meta.get("mailguard_commit"))
+    if set(active) != set(want) or len(active) != len(want):
+        problems.append(f"{config}: active layers {list(active)} are not {list(want)}")
     missing = list(guard.get("missing_live_stages") or [])
     recorded = guard.get("live_stages") or {}
     # A stage the config needs is live only if live_stages says so: a meta that records none
@@ -723,7 +726,11 @@ def build_report(
         )
         is not None
     }
-    section = SchemeV3Section(configs_run=tuple(configs), protocol=protocol)
+    section = SchemeV3Section(
+        configs_run=tuple(configs),
+        protocol=protocol,
+        mailguard_commit=_commit_of(run_meta, "mailguard_commit")["sha"],
+    )
 
     triage = {
         c: counts for c in configs if (counts := summarize_triage(scored[c])) is not None

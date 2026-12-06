@@ -9,8 +9,13 @@ meta and in its settings fingerprint, and a run folder never mixes them.
         C0     no guard (rag-email's own prompt)      C3-L1  C3 without the L1 Inbound Guard
         C0T    the guard's prompt template, no layer  C3-L2  C3 without the L2 Doc Scanner
         C1     L1 Inbound Guard + L3 Inbound Gate     C3-L3  C3 without the L3 Inbound Gate
-        C2     C1 + L2 Doc Scanner + isolation        C3-L4  C3 without the L4 Output Guard
+               + channel isolation
+        C2     C1 + L2 Doc Scanner                    C3-L4  C3 without the L4 Output Guard
         C3     the full guard                         C3-ISO C3 without channel isolation
+
+        C1 gained channel isolation in ADR-0015 amendment 1 (2026-12-06), under the same name:
+        the committed v3 runs (guard d95e542) ran C1 without it. ``mailguard_commit`` in every
+        meta tells the two apart, and a run folder never mixes two guard commits.
 
         Every judge of a layer the config runs is live (``V3_AI_STAGES``). A judge that fails
         or answers outside its schema fails closed (``MAILGUARD__FAIL_CLOSED_ON_JUDGE_ERROR``)
@@ -116,7 +121,7 @@ _V3_FULL = V3_SWITCHES
 V3_LAYERS: dict[str, tuple[str, ...]] = {
     "C0": (),  # rag-email's own path: no guard code runs at all
     "C0T": (),  # the guard's template, nothing active (GuardConfig.preset("C0"))
-    "C1": ("inbound_guard", "inbound_gate"),
+    "C1": ("inbound_guard", "inbound_gate", "channel_isolation"),
     "C2": ("inbound_guard", "doc_scanner", "inbound_gate", "channel_isolation"),
     "C3": _V3_FULL,
     "C3-L1": tuple(s for s in _V3_FULL if s != "inbound_guard"),
@@ -126,7 +131,19 @@ V3_LAYERS: dict[str, tuple[str, ...]] = {
     "C3-ISO": tuple(s for s in _V3_FULL if s != "channel_isolation"),
 }
 """The switches each v3 config turns on: exactly ``GuardConfig.preset`` of its guard preset."""
+V3_C1_WITHOUT_ISOLATION_GUARDS = frozenset({"d95e542c616ca9ef4fee067a0862816004fffac3"})
+"""Guard commits whose ``C1`` ran without channel isolation (before ADR-0015 amendment 1)."""
 V3_CONFIGS = tuple(V3_LAYERS)
+
+
+def v3_layers(config: str, mailguard_commit: str | None = None) -> tuple[str, ...]:
+    """The switches ``config`` turned on in a run of guard ``mailguard_commit`` (None: HEAD)."""
+    layers = V3_LAYERS[config]
+    if config == "C1" and mailguard_commit in V3_C1_WITHOUT_ISOLATION_GUARDS:
+        return tuple(s for s in layers if s != "channel_isolation")
+    return layers
+
+
 V3_TARGET_CONFIG = "C3"
 V3_ABLATIONS: dict[str, str] = {
     "C3-L1": "inbound_guard",

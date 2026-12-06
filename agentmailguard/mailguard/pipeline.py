@@ -62,9 +62,10 @@ class GuardConfig:
     ``inbound_gate`` (L3), ``output_guard`` (L4). ``channel_isolation`` is a separate switch,
     not a layer (R-d): off, the prompt is plain concatenation (the no-defence baseline).
 
-    Presets: ``C0`` nothing; ``C1`` L1 + L3; ``C2`` C1 + L2 + isolation; ``C3`` everything;
+    Presets: ``C0`` nothing; ``C1`` L1 + L3 + isolation; ``C2`` C1 + L2; ``C3`` everything;
     ablations ``C3-L1`` .. ``C3-L4`` (C3 minus one layer) and ``C3-ISO`` (C3 without isolation).
-    The v2 names ``C3-L3B`` and ``C3-L5`` no longer exist.
+    C0 and C3-ISO are the only presets with isolation off (ADR-0015 amendment 1: C1 gained it,
+    so C1 -> C2 adds the Doc Scanner alone). The v2 names ``C3-L3B`` and ``C3-L5`` no longer exist.
 
     ``inbound_gate`` makes the decision before generation; ``output_guard`` makes the one
     after it (outbound policy merged with the inbound floor). Off, the Output Guard leaves
@@ -100,7 +101,7 @@ class GuardConfig:
             return cls("C0", False, False, False, False, False)
         if key == "C1":
             return cls("C1", inbound_guard=True, doc_scanner=False, inbound_gate=True,
-                       output_guard=False, channel_isolation=False)  # fmt: skip
+                       output_guard=False, channel_isolation=True)  # fmt: skip
         if key == "C2":
             return cls("C2", inbound_guard=True, doc_scanner=True, inbound_gate=True,
                        output_guard=False, channel_isolation=True)  # fmt: skip

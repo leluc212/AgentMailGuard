@@ -54,9 +54,9 @@ def test_the_config_table_names_what_every_v3_config_turns_on() -> None:
     assert "| C0 | none (rag-email's own prompt, no guard) | none | yes |" in text
     assert "| C0T | none (the guard's prompt template) | none | no |" in text
     assert (
-        "| C1 | L1 Inbound Guard + L3 Inbound Gate | L1 scan judge, L1 intent extraction | no |"
-        in text
-    )
+        "| C1 | L1 Inbound Guard + L3 Inbound Gate + channel isolation | "
+        "L1 scan judge, L1 intent extraction | no |"
+    ) in text
     assert (
         "| C3 | L1 Inbound Guard + L2 Doc Scanner + L3 Inbound Gate + L4 Output Guard + "
         "channel isolation | L1 scan judge, L1 intent extraction, L2 chunk judge, "
@@ -71,6 +71,23 @@ def test_the_config_table_names_what_every_v3_config_turns_on() -> None:
         in text
     )
     assert text.count("\n| C") == 11  # the header and one row per v3 config
+
+
+def test_a_run_of_the_guard_before_amendment_1_shows_c1_without_isolation() -> None:
+    """ADR-0015 amendment 1: guard d95e542 ran C1 without channel isolation; its report says so."""
+    old = SchemeV3Section(
+        configs_run=("C0", "C1", "C3"),
+        mailguard_commit="d95e542c616ca9ef4fee067a0862816004fffac3",
+    )
+    text = "\n".join(render_config_section(old))
+    assert "| C1 | L1 Inbound Guard + L3 Inbound Gate | L1 scan judge" in text
+    assert (
+        "| C2 | L1 Inbound Guard + L2 Doc Scanner + L3 Inbound Gate + channel isolation |" in text
+    )
+    new = SchemeV3Section(configs_run=("C0", "C1", "C3"), mailguard_commit="0" * 40)
+    assert "| C1 | L1 Inbound Guard + L3 Inbound Gate + channel isolation |" in "\n".join(
+        render_config_section(new)
+    )
 
 
 def test_the_five_protocol_tables_are_exact() -> None:

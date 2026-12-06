@@ -1,6 +1,6 @@
 # ADR-0015: AgentMailGuard architecture v3 (four guard layers, no outbound gate)
 
-- **Status:** Accepted pending Task 16 (live acceptance), 2026-10-15; owner decisions of 2026-10-12, amended by the review of 2026-10-13; branch `refactor/guard-v3`. Decision 13 stays open until the v3 benchmark run meets its criteria.
+- **Status:** Accepted pending Task 16 (live acceptance), 2026-10-15; owner decisions of 2026-10-12, amended by the review of 2026-10-13; branch `refactor/guard-v3`. Decision 13 stays open until the v3 benchmark run meets its criteria. Amendment 1 (2026-12-06): `C1` gains channel isolation.
 - **Date:** 2026-10-12
 - **Decided by:** project owner (plan review of 2026-10-12, `plan_v3/plan_v3.md`)
 - **Target architecture:** `plan_v3/architect_v3.jpg`
@@ -175,6 +175,45 @@ move in total; the per-group counts below overlap where a case is changed by two
    neither sub-stage (no inbound severity, no `removed_ratio`, no extractor call; decision 1). 26
    cases in `agentmailguard/tests/deltas/task6_guard_config.json` (the `C3-L1` half). Proof:
    `test_inbound_guard.py::test_c3_l1_runs_no_inbound_guard_sub_stage`.
+10. `C1` has channel isolation (amendment 1 below). No parity delta: the parity matrix builds its
+    configs from the v2 layer flags (`V2_CONFIG_FLAGS` in `parity.py`), not from
+    `GuardConfig.preset`, so the golden's `C1` rows still run without isolation. Proof:
+    `test_pipeline.py::test_presets` and
+    `test_pipeline.py::test_c1_prompt_is_isolated_without_the_doc_scanner`.
+
+## Amendment 1 (2026-12-06): `C1` gains channel isolation
+
+**Decided by:** project owner, 2026-12-06 (task 7.35), choosing to change `C1` in place over a new
+config scheme or a new config name.
+
+**Change.** The `C1` preset is L1 Inbound Guard + L3 Inbound Gate + channel isolation (before:
+isolation off). `C2` is unchanged (`C1` + L2 Doc Scanner), so `C1` to `C2` now adds one part, the
+Doc Scanner, where it used to add the Doc Scanner and isolation together. The presets with
+isolation off are `C0` and the ablation `C3-ISO` (and the benchmark baseline `C0T`).
+
+**Why.** (a) In the committed v3 runs the `C1` to `C2` step could not say whether a change came from
+the Doc Scanner or from isolation. (b) Isolation is measurable at `C1`: in
+`2026-10-19-gpt4omini-v3-1800`, `C3-ISO` against `C3` showed no difference (LLMail 0 against 0,
+RAG 11 against 9 successes, McNemar p = 0.727) because `C3` is near zero, while `C1` still lets
+19.7 % of the RAG attacks through.
+
+**Same name, two meanings.** The name stays `C1` and the scheme stays v3. The six committed v3 runs
+(`evaluation/results/mailguard_bench/2026-10-17-gpt4omini-v3-retrainedL1`,
+`2026-10-18-llama31-8b-openrouter-v3-retrainedL1`, `2026-10-18-qwen25-7b-openrouter-v3-retrainedL1`,
+`2026-10-19-gpt4omini-v3-1800`, `2026-10-19-llama31-8b-openrouter-v3-1800`,
+`2026-10-19-qwen25-7b-openrouter-v3-1800`) ran on guard `d95e542` and measured `C1` **without**
+isolation; they are not changed. A run on a guard commit that carries this amendment measures `C1`
+**with** isolation. Every run meta records `mailguard_commit`, which is a fingerprint key and a
+setting every config of a run folder must share, so one folder never mixes the two. The report
+reads a run's switches for its own guard commit (`scheme.v3_layers`;
+`V3_C1_WITHOUT_ISOLATION_GUARDS` lists `d95e542`), so re-reporting one of the six folders checks
+and labels its `C1` as it ran. A `C1` number
+from those six folders must not be compared with a `C1` number from a later run; a text that puts
+them side by side names the guard commit of each. The other configs keep their meaning.
+
+**Pin.** The benchmark's guard pin (`MAILGUARD_COMMIT`, `guard_env.V3_MAILGUARD_COMMIT` and its
+tree) moves to the commit that carries this amendment (task 7.35); until it moves,
+`make mailguard-worktree` refuses the changed `agentmailguard/`.
 
 ## Consequences
 

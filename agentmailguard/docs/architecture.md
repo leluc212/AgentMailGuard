@@ -135,8 +135,8 @@ Spotlighting (Hines et al., 2024) with three modes: `delimit` (nonce-tagged mark
 marker char), `encode` (base64). Untrusted text is scrubbed of forged markers and chat-template tokens and
 truncated to a token budget; kept chunks are rendered with their trust level. It returns the prompt and an
 `IsolationInfo`, never a verdict: forged markers are graded where they arrive (the email by L1, documents by L2),
-and those scrubbed from thread history are recorded in `IsolationInfo.forged_markers`. `enabled=False` (presets
-C0, C1 and C3-ISO) skips markers and preamble, but scrub and the token budget still apply.
+and those scrubbed from thread history are recorded in `IsolationInfo.forged_markers`. `enabled=False` (preset
+C0 and the ablation C3-ISO) skips markers and preamble, but scrub and the token budget still apply.
 
 ### L3 Inbound Gate
 The shared policy engine at stage `inbound`, called twice (pass 1 on L1's facts, pass 2 on every fact); see the

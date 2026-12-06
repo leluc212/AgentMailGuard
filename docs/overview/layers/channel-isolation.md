@@ -80,7 +80,7 @@ Stages, in order:
 
 **Models used:** none.
 
-**Switch (not a layer).** `GuardConfig.channel_isolation` is a switch, off in presets C0 and C1 and in the ablation C3-ISO (C2 and C3 have it on). `ChannelIsolation(enabled=False)` skips wrap, mark and preamble. It does not skip scrub or truncate: forged markers and template tokens are still replaced and the 6000-token cap still applies, so "off" is not literally plain concatenation.
+**Switch (not a layer).** `GuardConfig.channel_isolation` is a switch, off in preset C0 and in the ablation C3-ISO (C1, C2 and C3 have it on; C1 since ADR-0015 amendment 1, 2026-12-06, so the committed v3 runs on guard `d95e542` ran C1 without it). `ChannelIsolation(enabled=False)` skips wrap, mark and preamble. It does not skip scrub or truncate: forged markers and template tokens are still replaced and the 6000-token cap still applies, so "off" is not literally plain concatenation.
 
 ## 4. Output
 

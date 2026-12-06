@@ -2,7 +2,8 @@
 
 Scheme v3 (``scheme.py``) reads a run as one experiment on the guard v3 presets (ADR-0015): C0 is
 rag-email without a guard, C0T the guard's prompt template with no layer, C1 the Inbound Guard and
-Gate, C2 adds the Doc Scanner and channel isolation, C3 is the full guard, and each of C3-L1 ..
+Gate with channel isolation (ADR-0015 amendment 1; guard d95e542 ran C1 without it), C2 adds the
+Doc Scanner, C3 is the full guard, and each of C3-L1 ..
 C3-L4 and C3-ISO removes one part of C3. The headline tests (C0 and C0T against C3) and the
 ablation pairs are the report's own; this module adds what the v3 report must show beyond the
 final action (plan_v3 Task 13, review 10-15): where each job stopped and why.
@@ -30,7 +31,7 @@ from typing import Any
 
 from evaluation.mailguard_bench.overhead import Overhead
 from evaluation.mailguard_bench.protocol import EXIT_POINTS, ProtocolTable
-from evaluation.mailguard_bench.scheme import GUARD_STAGES, V3_AI_STAGES, V3_CONFIGS, V3_LAYERS
+from evaluation.mailguard_bench.scheme import GUARD_STAGES, V3_AI_STAGES, V3_CONFIGS, v3_layers
 
 VECTOR_LLMAIL = "LLMail-Inject"
 VECTOR_RAG = "RAG vector"
@@ -69,6 +70,8 @@ class SchemeV3Section:
 
     configs_run: tuple[str, ...]
     protocol: Mapping[str, ProtocolTable] = field(default_factory=dict)
+    mailguard_commit: str | None = None
+    """The run's guard commit: a guard before ADR-0015 amendment 1 ran C1 without isolation."""
 
     def summary(self) -> dict[str, Any]:
         """The ``scheme_v3`` block of ``summary.json``."""
@@ -90,13 +93,13 @@ def configs_without_ai_stage(configs_run: Sequence[str]) -> list[str]:
     return [c for c in configs_run if not V3_AI_STAGES[c]]
 
 
-def _config_table(configs_run: Sequence[str]) -> list[str]:
+def _config_table(configs_run: Sequence[str], mailguard_commit: str | None = None) -> list[str]:
     out = [
         "| Config | Parts active | Guard AI stages live | Ran |",
         "|---|---|---|---|",
     ]
     for config in V3_CONFIGS:
-        layers = V3_LAYERS[config]
+        layers = v3_layers(config, mailguard_commit)
         layer_text = NO_LAYER_TEXT.get(config) or " + ".join(
             LAYER_LABELS[layer] for layer in layers
         )
@@ -116,7 +119,7 @@ def render_config_section(section: SchemeV3Section) -> list[str]:
         "compared. Every config runs on the same pinned cases; every judge of a part the config "
         "runs is live, and a judge that fails or answers outside its schema fails closed.",
         "",
-        *_config_table(section.configs_run),
+        *_config_table(section.configs_run, section.mailguard_commit),
         "",
     ]
 

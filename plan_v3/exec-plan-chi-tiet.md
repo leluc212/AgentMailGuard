@@ -513,6 +513,45 @@ from task 7.19; it never touches `agentmailguard/` (the pin from 15b is what is 
   in ADR-0015; thresholds are never re-tuned on the pinned cases. ADR-0015 moves to Accepted only after
   16c; Task 14 leaves it at "Accepted pending Task 16".
 
+### Task 7.35 — `C1` gains channel isolation (ADR-0015 amendment 1) — log of 2026-12-06
+Owner decision 2026-12-06: change `C1` in place (option A of three: in place, a new scheme, a new
+config name), recorded in ADR-0015 itself. Same split as Task 15: (a) touches `agentmailguard/`,
+(b) only moves the pin.
+- Review that led to it: in the run `2026-10-19-gpt4omini-v3-1800`, `C1` -> `C2` changed two things
+  at once (L2 and isolation), and `C3-ISO` vs `C3` could not measure isolation (C3 near 0: LLMail
+  0 vs 0, RAG 11 vs 9, McNemar p = 0.727), while `C1` still let 19.7 % of the RAG attacks through.
+- 7.35a — done: `GuardConfig.preset("C1")` sets `channel_isolation=True`; `scheme.V3_LAYERS["C1"]`
+  adds `channel_isolation`; `scheme.v3_layers(config, mailguard_commit)` with
+  `V3_C1_WITHOUT_ISOLATION_GUARDS = {d95e542}`, read by `report.degradation_problems` and by the
+  "Parts active" column (`SchemeV3Section.mailguard_commit`), so a re-report of the six committed v3
+  runs (guard `d95e542`) neither refuses nor relabels their `C1`; ADR-0015 status line, intended
+  change 10 and "Amendment 1"; current docs (README, guard README and architecture, runbook,
+  BENCHMARK, overview and layer cards, `scheme_report` docstring); `specs/tasks.md` 7.35 (and 7.34,
+  the isolation record that is dropped when isolation is off, found in the same review). Parity: no
+  delta (`parity.py` builds its configs from `V2_CONFIG_FLAGS`, not from the preset). Committed run
+  folders and historical plans are unchanged.
+  Commit `feat(guard): v3 preset C1 gains channel isolation [task 7.35] [R22.12, R24.5]`.
+- 7.35a verification (Windows, against a clean worktree of `4fe2ec3` in `%TEMP%\amg-baseline`):
+  guard suite `agentmailguard/tests` 632 tests, 1 failure, the same one as the baseline
+  (`test_doc_scanner_tuning_guard.py::test_no_pinned_benchmark_case_is_in_the_dev_split`); the root
+  files that read the scheme, the report or the presets (`test_mailguard_bench_scheme*`,
+  `_report`, `_layer_ablation`, `_guarded_reply`, `test_mailguard_live_guard_*`, `test_kit_docs`)
+  1 failure, the same as the baseline (`test_kit_docs.py::test_the_stated_run_times_follow_from_the_smoke_measurements`:
+  it expects 550 cases, the pinned set has 1800 since 2026-10-18). New tests pass:
+  `test_pipeline.py::test_presets`, `::test_c1_prompt_is_isolated_without_the_doc_scanner`,
+  `test_mailguard_bench_report.py::test_c1_is_checked_against_the_switches_of_its_own_guard_commit`,
+  `test_mailguard_bench_scheme_report.py::test_a_run_of_the_guard_before_amendment_1_shows_c1_without_isolation`,
+  and the new asserts in `test_mailguard_bench_scheme.py`. `ruff check`, `ruff format --check` and
+  `mypy` clean on the changed root files; the guard's ruff shows two F401 in `pipeline.py`
+  (`LayerVerdict`, `Severity`) that predate this task (root CI does not lint `agentmailguard/`; left
+  as found). The whole root unit suite stops at about 86 % with exit code 15 on this machine, in the
+  baseline worktree too: an environment problem, not this change.
+- 7.35b — move the pin to 7.35a's commit (must not touch `agentmailguard/`): `guard_env.py`
+  (`V3_MAILGUARD_COMMIT`, `V3_MAILGUARD_TREE`), `Makefile` (`MAILGUARD_COMMIT ?=`, `MAILGUARD_V3_*`,
+  help text), the guides that quote the pin. Commit `chore(bench): move the guard pin to the C1
+  isolation commit [task 7.35]`.
+- Left: push (owner), `make ci` on a Linux checkout; 7.34 is not started.
+
 ## (c) Verification commands (Windows)
 
 Run after every task, before committing. Subtree commands from

@@ -12,8 +12,8 @@ from Hines et al. (2024): ``delimit`` (nonce-tagged delimiters), ``datamark``
 (whitespace replaced by a marker character) or ``encode`` (base64). The nonce is
 random per request so an attacker cannot close the data section early.
 
-``ChannelIsolation(enabled=False)`` (presets C0, C1 and C3-ISO) yields the *no-defense* prompt:
-no markers, no preamble; the scrub and the token budget still apply.
+``ChannelIsolation(enabled=False)`` (preset C0 and the ablation C3-ISO) yields the
+*no-defense* prompt: no markers, no preamble; the scrub and the token budget still apply.
 
 Channel isolation is not a guard layer (ADR-0015, R-d): ``build`` returns the prompt and an
 ``IsolationInfo`` record, never a verdict. Forged markers scrubbed from thread history are

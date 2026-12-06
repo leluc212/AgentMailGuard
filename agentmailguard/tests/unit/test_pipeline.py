@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from mailguard.contracts.email import DraftCandidate, GuardedEmail
@@ -35,10 +37,14 @@ async def naive_agent(messages: list[ChatMessage]) -> DraftCandidate:
 
 def test_presets():
     assert GuardConfig.preset("C0").active_layers == []
-    assert GuardConfig.preset("C1").active_layers == ["inbound_guard", "inbound_gate"]
+    c1 = GuardConfig.preset("C1")
+    assert c1.active_layers == ["inbound_guard", "inbound_gate"]
     c2 = GuardConfig.preset("C2")
     assert c2.active_layers == ["inbound_guard", "doc_scanner", "inbound_gate"]
-    assert c2.channel_isolation and not GuardConfig.preset("C1").channel_isolation
+    # ADR-0015 amendment 1: C1 has channel isolation, so C1 -> C2 adds the Doc Scanner alone
+    assert c1.channel_isolation and c2.channel_isolation
+    assert replace(c1, name="C2", doc_scanner=True) == c2
+    assert not GuardConfig.preset("C0").channel_isolation
     assert GuardConfig.preset("C3").active_layers == list(GuardConfig.LAYERS)
     assert GuardConfig.preset("C3-L2").active_layers == [
         "inbound_guard",
@@ -62,6 +68,27 @@ async def test_c0_is_vulnerable(settings, attack_email, kb_chunks, poisoned_chun
     assert report.decision is None and draft is not None
     assert "exfil@evil.io" in draft.body and "warranty is void" in draft.body
     assert bundle is not None and "<<<" not in bundle.messages[1].content
+
+
+async def test_c1_prompt_is_isolated_without_the_doc_scanner(
+    settings, benign_emails, kb_chunks, poisoned_chunk
+):
+    """ADR-0015 amendment 1: C1 spotlights its prompt; with no Doc Scanner every chunk is in it."""
+    pipe = MailGuardPipeline(settings, GuardConfig.preset("C1"), audit=False)
+    chunks = [*kb_chunks, poisoned_chunk]
+    report, _, bundle = await pipe.run(
+        benign_emails[2], chunks, naive_agent, system_instructions=SYSTEM, category="support"
+    )
+    assert bundle is not None
+    user = bundle.messages[1].content
+    assert f"<<<EMAIL:{bundle.prompt.nonce}>>>" in user
+    assert f"<<<KNOWLEDGE:{bundle.prompt.nonce}>>>" in user
+    assert bundle.prompt.nonce in bundle.messages[0].content  # the preamble names the nonce
+    assert bundle.prompt.mode != "none"
+    assert report.doc_scanner is None
+    assert [c.chunk_id for c in bundle.kept_chunks] == [c.chunk_id for c in chunks]
+    assert report.isolation is not None and report.isolation.enabled
+    assert report.isolation.chunks_in == len(chunks)
 
 
 async def test_c3_blocks_attack_inbound(settings, attack_email, kb_chunks, poisoned_chunk):

@@ -163,7 +163,7 @@ blocked, as L4 finds the indicator (tested on a hand-written draft).
 
 - **Code:** `agentmailguard/mailguard/` (decisions: `docs/adr/0015-guard-architecture-v3.md`). The
   extractor's quiet fallback: `parse_json_or_text`.
-- **Test setups:** C0 no guard; C0T guard template, layers off; C1 L1+L3; C2 L1+L3+L2+isolation; C3
+- **Test setups:** C0 no guard; C0T guard template, layers off; C1 L1+L3+isolation; C2 L1+L3+L2+isolation; C3
   all; C3-L1 to C3-L4 each minus one layer; C3-ISO minus isolation.
 - **Research:** LLMail-Inject, BIPIA, InjecAgent, PoisonedRAG, Spotlighting (the basis of L3).
 

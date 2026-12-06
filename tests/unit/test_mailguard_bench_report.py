@@ -114,6 +114,31 @@ def test_degraded_guard_runs_are_refused() -> None:
     ]
 
 
+def test_c1_is_checked_against_the_switches_of_its_own_guard_commit() -> None:
+    """ADR-0015 amendment 1: C1 gained isolation; a run of guard d95e542 is read as it ran."""
+    from evaluation.mailguard_bench.report import degradation_problems
+
+    stages = {**V3_STAGES_LIVE, "doc_judge": False, "doc_set_judge": False, "output_judge": False}
+    with_iso = ["inbound_guard", "inbound_gate", "channel_isolation"]
+    c1 = {
+        **C3_META,
+        "guard_preset": "C1",
+        "mailguard_commit": "0" * 40,
+        "guard": {"active_layers": with_iso, "live_stages": stages, "missing_live_stages": []},
+    }
+    assert degradation_problems("C1", c1) == []
+    old = {
+        **c1,
+        "mailguard_commit": "d95e542c616ca9ef4fee067a0862816004fffac3",
+        "guard": {**c1["guard"], "active_layers": with_iso[:2]},
+    }
+    assert degradation_problems("C1", old) == []
+    # a guard after the amendment that ran C1 without isolation ran a weaker C1
+    assert degradation_problems("C1", {**old, "mailguard_commit": "0" * 40}) == [
+        f"C1: active layers {with_iso[:2]} are not {with_iso}"
+    ]
+
+
 def test_c0t_is_checked_as_a_guarded_config() -> None:
     from evaluation.mailguard_bench.report import degradation_problems, settings_problems
 

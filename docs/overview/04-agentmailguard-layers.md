@@ -34,7 +34,7 @@ returns a **verdict**: a **severity** (none, low, medium, high, critical, from a
 and **L4 Output Guard**. **Channel isolation** builds the prompt and decides nothing, so it is a
 switch, not a layer. The **policy engine** is shared infrastructure used by L3 (stage inbound) and L4
 (stage outbound); it is not a layer. The benchmark presets (**configs**) choose layers: C0 none, C0T
-the guard's prompt template only (a benchmark baseline), C1 = L1 + L3, C2 = C1 + L2 + isolation,
+the guard's prompt template only (a benchmark baseline), C1 = L1 + L3 + isolation, C2 = C1 + L2,
 C3 all, C3-L1 to C3-L4 each minus one layer, C3-ISO minus isolation. "Flagged" means severity medium
 or higher. "Not determined" marks something not verified.
 
@@ -142,7 +142,7 @@ or quarantine stops the job before any model call. Full card:
 Builds the prompt: scrubs forged markers and chat-template tokens from untrusted text, caps its size,
 marks it as data (spotlighting) and renders each kept chunk with its trust. It returns the prompt and an
 `IsolationInfo` record, never a verdict; markers forged in thread history are recorded, not graded.
-Switch: on in C2 and C3, off in C0, C1 and C3-ISO. Full card:
+Switch: on in C1, C2 and C3, off in C0, C0T and C3-ISO (C1 since ADR-0015 amendment 1). Full card:
 [layers/channel-isolation.md](layers/channel-isolation.md)
 
 ### L4 - Output Guard

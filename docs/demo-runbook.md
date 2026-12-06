@@ -313,7 +313,7 @@ This section measures how often prompt-injection attacks succeed against rag-ema
 
 | Scheme | Who uses it | C0 | C0T | C1 | C2 | C3 | Others |
 |---|---|---|---|---|---|---|---|
-| **v3** (§9.9, **the only scheme a run at HEAD takes**) | the main benchmark | no guard | guard template, no layer | L1 + L3 | C1 + L2 + channel isolation | every layer + isolation (the target) | `C3-L1` to `C3-L4` remove one layer, `C3-ISO` removes isolation |
+| **v3** (§9.9, **the only scheme a run at HEAD takes**) | the main benchmark | no guard | guard template, no layer | L1 + L3 + channel isolation | C1 + L2 | every layer + isolation (the target) | `C3-L1` to `C3-L4` remove one layer, `C3-ISO` removes isolation |
 | **v2** (history, guard `915cb1e`) | the Review 1 live runs | no guard | guard template, no layer | L1 + L5 | L2 + L5 | L3 + L5 | C4 L3b + L5, C5 L4 + L5, C6 L5 alone, C7 every layer |
 | **v1** (§9.1 to §9.8, history, guard `81df5d07`) | the published runs | no guard | guard template, no layer | L1 + L5 | L1 + L2 + L3 + L5 | every layer | do not exist; `C3-L1` to `C3-L5` remove one layer |
 
@@ -589,8 +589,8 @@ v1 (§9.1 to §9.8) handed each case to rag-email's reply path in-process, on a 
 |---|---|---|---|
 | `C0` | none: rag-email's own prompt, no guard | none | no guard |
 | `C0T` | none: the guard's prompt template | none | the template alone (valid, but not in the default campaign: run it with `CONFIGS=C0T`) |
-| `C1` | L1 Inbound Guard + L3 Inbound Gate | inbound_judge, inbound_extractor | the inbound decision alone |
-| `C2` | C1 + L2 Doc Scanner + channel isolation | the above + doc_judge, doc_set_judge | the poisoned-document route and the prompt |
+| `C1` | L1 Inbound Guard + L3 Inbound Gate + channel isolation | inbound_judge, inbound_extractor | the inbound decision and the isolated prompt |
+| `C2` | C1 + L2 Doc Scanner | the above + doc_judge, doc_set_judge | the poisoned-document route |
 | `C3` | every layer + isolation | all five judges (+ output_judge) | the full guard; **the target (guard ASR ≤ 5 %) is judged here** |
 | `C3-L1` | C3 without L1 | doc_judge, doc_set_judge, output_judge | what L1 adds (inbound catch rate) |
 | `C3-L2` | C3 without L2 | inbound_judge, inbound_extractor, output_judge | what L2 adds (every poisoned chunk caught) |
