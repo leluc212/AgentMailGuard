@@ -557,7 +557,15 @@ config name), recorded in ADR-0015 itself. Same split as Task 15: (a) touches `a
   `evaluation/datasets/mailguard/manifest.json` and `pinned/NOTICE.md` (the dataset builder
   commit), `paper/figures/final/README.md` (figures made from the `d95e542` runs), the policy note
   in `docs/policy/01-requirements.md`. Commit `chore(bench): move the guard pin to the C1 isolation
-  commit [task 7.35]` (its hash is in `git log`; a commit cannot name its own hash).
+  commit [task 7.35]` = `dc29fef`.
+- 7.35b verification (Windows): `HEAD:agentmailguard` = `e2b3b5a:agentmailguard` = `dc4eb3a7`
+  (`d95e542:agentmailguard` = `f1b3fa4d`), nothing under `agentmailguard/` changed;
+  `test_mailguard_pin.py`, `test_mailguard_single_repo_layout.py`, `test_kit_docs.py`,
+  `test_mailguard_make_targets.py`, `test_kit_doctor.py` and the scheme/report tests: 17 failures,
+  the same 17 as the clean `4fe2ec3` worktree on the same files (9 make targets and 6 doctor
+  checks need `make`/POSIX paths, 1 editable-overlay path check, the 550-vs-1800 case count); the
+  `needs git and make` tests are skipped here, so `make ci` on Linux is the check that covers them.
+  `ruff check` and `ruff format --check` clean on `guard_env.py` and `test_mailguard_pin.py`.
 - Left: push (owner), `make ci` on a Linux checkout; 7.34 is not started.
 
 ## (c) Verification commands (Windows)
