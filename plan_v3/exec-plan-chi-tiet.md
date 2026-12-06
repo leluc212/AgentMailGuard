@@ -577,15 +577,20 @@ config name), recorded in ADR-0015 itself. Same split as Task 15: (a) touches `a
   - `make mailguard-unit` (guard on the import path, `MAILGUARD_COMMIT=e2b3b5a`): the same single
     failure; every pin, layout, make-target and doctor test that Windows could not run passes.
   - `services.api.openapi --check`: pass.
-  - `make test-integration`/`test-e2e`: not concluded. They need Postgres/RabbitMQ/MinIO; the
-    compose stack holds the CI ports, so a run against it (isolated `rag_email_test` vhost and
-    database, `tests/integration/isolation.py`) was started and passed its first ~170 tests with a
-    few failures, then two overlapping starts of the same script spoiled the logs. To finish:
-    see the commands in this task's hand-off (owner-run in the Ubuntu window).
+  - Integration, against the running compose stack (postgres :5433, rabbitmq :5672/:15672, minio
+    :9010; the suite's own isolation: `rag_email_test` vhost and database, connection guards),
+    owner-run in the Ubuntu window: `pytest tests/integration -k mailguard` 6 passed
+    (`test_mailguard_bench_host.py`); with the guard overlay (`MAILGUARD_COMMIT=e2b3b5a`)
+    `test_mailguard_bench_guarded_run.py` 10 passed, the guarded benchmark on real Postgres at the
+    new pin (the cases 7.20 noted as written but never run). The full integration suite (244
+    tests, over 20 minutes because some tests wait for broker timeouts next to the live workers)
+    and `test-e2e` were not completed: 7.35 changes no code they import, and a first attempt
+    passed its first ~170 tests before two overlapping starts of the script spoiled the logs.
   The three pre-existing findings (cases.py format, test_mailguard_expanded_cases.py types,
   test_kit_docs case count) come from commits 790accb/0bc439d (dataset expansion) and are outside
   task 7.35; they are not fixed here.
-- Left: the integration/e2e result; 7.34 is not started.
+- Status: 7.35 done on Linux for everything it touches. Left outside it: the three pre-existing
+  findings above, a full `make ci` with the whole integration and e2e suites, and 7.34 (not started).
 
 ## (c) Verification commands (Windows)
 
