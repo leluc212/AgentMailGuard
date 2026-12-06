@@ -530,7 +530,8 @@ config name), recorded in ADR-0015 itself. Same split as Task 15: (a) touches `a
   the isolation record that is dropped when isolation is off, found in the same review). Parity: no
   delta (`parity.py` builds its configs from `V2_CONFIG_FLAGS`, not from the preset). Committed run
   folders and historical plans are unchanged.
-  Commit `feat(guard): v3 preset C1 gains channel isolation [task 7.35] [R22.12, R24.5]`.
+  Commit `e2b3b5a` `feat(guard): v3 preset C1 gains channel isolation [task 7.35] [R22.12, R24.5]`
+  (author leluc2200; `agentmailguard/` tree `dc4eb3a78b700685d31b95bc62771b8b4887475a`).
 - 7.35a verification (Windows, against a clean worktree of `4fe2ec3` in `%TEMP%\amg-baseline`):
   guard suite `agentmailguard/tests` 632 tests, 1 failure, the same one as the baseline
   (`test_doc_scanner_tuning_guard.py::test_no_pinned_benchmark_case_is_in_the_dev_split`); the root
@@ -546,10 +547,17 @@ config name), recorded in ADR-0015 itself. Same split as Task 15: (a) touches `a
   (`LayerVerdict`, `Severity`) that predate this task (root CI does not lint `agentmailguard/`; left
   as found). The whole root unit suite stops at about 86 % with exit code 15 on this machine, in the
   baseline worktree too: an environment problem, not this change.
-- 7.35b — move the pin to 7.35a's commit (must not touch `agentmailguard/`): `guard_env.py`
-  (`V3_MAILGUARD_COMMIT`, `V3_MAILGUARD_TREE`), `Makefile` (`MAILGUARD_COMMIT ?=`, `MAILGUARD_V3_*`,
-  help text), the guides that quote the pin. Commit `chore(bench): move the guard pin to the C1
-  isolation commit [task 7.35]`.
+- 7.35b — done, does not touch `agentmailguard/`: the pin moves from `d95e542` (tree `f1b3fa4d`)
+  to `e2b3b5a5508832cc4df067ee0f776d987935bc25` (tree `dc4eb3a78b700685d31b95bc62771b8b4887475a`):
+  `guard_env.py` (`V3_MAILGUARD_COMMIT`, `V3_MAILGUARD_TREE`, docstring), `Makefile`
+  (`MAILGUARD_COMMIT ?=`, `MAILGUARD_V3_*`, the comment and the `mailguard-worktree` help line),
+  `tests/unit/test_mailguard_pin.py` (`V3`, docstring), and the texts that name the current pin
+  (README, BENCHMARK, benchmark-windows-native incl. the tree check, runbook §9 state/table/
+  worktree line/§9.9 pin/§9.10 step 1, evaluation README). Left as history: plan_v3 Task 15 text,
+  `evaluation/datasets/mailguard/manifest.json` and `pinned/NOTICE.md` (the dataset builder
+  commit), `paper/figures/final/README.md` (figures made from the `d95e542` runs), the policy note
+  in `docs/policy/01-requirements.md`. Commit `chore(bench): move the guard pin to the C1 isolation
+  commit [task 7.35]` (its hash is in `git log`; a commit cannot name its own hash).
 - Left: push (owner), `make ci` on a Linux checkout; 7.34 is not started.
 
 ## (c) Verification commands (Windows)

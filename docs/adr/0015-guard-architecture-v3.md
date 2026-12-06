@@ -212,8 +212,8 @@ from those six folders must not be compared with a `C1` number from a later run;
 them side by side names the guard commit of each. The other configs keep their meaning.
 
 **Pin.** The benchmark's guard pin (`MAILGUARD_COMMIT`, `guard_env.V3_MAILGUARD_COMMIT` and its
-tree) moves to the commit that carries this amendment (task 7.35); until it moves,
-`make mailguard-worktree` refuses the changed `agentmailguard/`.
+tree) moved from `d95e542` to `e2b3b5a`, the commit that carries this amendment (task 7.35;
+`agentmailguard/` tree `dc4eb3a78b700685d31b95bc62771b8b4887475a`).
 
 ## Consequences
 
