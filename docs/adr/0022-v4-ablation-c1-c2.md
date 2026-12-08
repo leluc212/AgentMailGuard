@@ -65,3 +65,81 @@ The commit that adds this ADR is the frozen HEAD for all runs: no further commit
 
 Full ADR items of V4A-1.23 (code comparison of V4A-1.16, case-load check of V4A-2.16, classifier items of V4A-3.14/3.17,
 triage behaviour, model profiles, fingerprint keys accepted, Spend_Cap values, Published_Tag rule, tuning-overlap output).
+
+## Fast-path deviations from the spec
+
+Added 2026-12-09, after the runs. The text above this section is unchanged from the pre-registration commit `cd6137b`.
+
+- **Wrapper outside the repository.** The spec's in-repo gates (preflight, case-set and classifier pins) were not
+  added to the bench code. A Python wrapper outside the repository (`docs/v4_ablation/scripts/`, as run) drove the
+  4fe2ec3 kit and refused to start unless every preflight check passed (HEAD = `cd6137b`, clean tree, case-set,
+  classifier and tree hashes).
+- **No unit tests** were written for the wrapper.
+- **No SpendLedger.** Spending was bounded by provider-side limits on the API keys and by a chain cost estimate
+  (`v4cost.py`, every 600 s, stop above 12 USD).
+- **Leak check and journals from a read-only effca76 extract** (`~/work/rag-email-effca76-ro`) instead of
+  committed copies of the modules. `case_checks.require_clean` passed with all overlap counts 0.
+- **Qwen3.5-9B profile loaded in-process from effca76.** The `qwen3.5-9b-openrouter` profile and the
+  `guard_models.yaml` entry were read from the extract and checked against the effca76 blobs and the published run.
+  No repo file was changed and no image was rebuilt.
+- **effca76 canary.** The 4fe2ec3 OpenRouter canary failed on the gzip-encoded response ("Error -3 while
+  decompressing data"). The effca76 canary text, which fixes the capture transport, was run on HEAD's libraries. Bench
+  calls do not go through the canary transport.
+
+## Owner decisions
+
+2026-12-09, copied from `docs/v4_ablation/results_3models.md`:
+
+1. Per V4A-9.23, the 9 verdicts per model that use C3 for Llama-3.1-8B and Qwen3.5-9B stay "not computed (journal
+   check failed)". Cause: the published C3 journal counts drafts held for human approval as stopped, while
+   `metrics.csv` scores them on content (RAG: Llama journal 14 vs metrics 20; Qwen 56 vs 67).
+2. Email ASR for C1–C3 in chart 1 is the worst case (error rows counted as successes, over 1,000 planned), as on the
+   original slide.
+3. The source values are used over the values read from the image: Qwen C3 p50 3.9 (image 3.1); Qwen Fake facts C3
+   40.6 (image 40.9); Llama Data leak orders 6.1 / 0.0; Llama "All" C0 32.5 (image 32.6); GPT Scam instructions C0
+   66.7 (12/18).
+4. A supplementary set of verdicts for Llama-3.1-8B and Qwen3.5-9B uses the published C3 journal as it is (drafts
+   held for human approval counted as stopped, i.e. not a success). The spec verdicts are kept unchanged next to them
+   (`verdicts_3models_supplementary.csv`).
+
+Other Owner decisions:
+
+- 2026-12-08: fast path (this ADR).
+- Keep commits `4b5a56d` (v4 case data) and `621643a` (Triage_Copy) on the branch.
+- 2026-12-08: a paid RAG/Doc-Scanner trial of 20 cases (`trial-2026-12-08-gpt4omini-rag`, not committed) before the
+  gpt-4o-mini full run. 0 errors; the C2 Doc Scanner was active on RAG cases and C1 showed none.
+- 2026-12-08: the Llama → Qwen3.5 chain was paused at 10:50Z (SIGINT to the kit, recorded rows kept) and resumed at
+  11:40Z; the Llama run skipped the rows already recorded.
+- 2026-12-09: push the results, figures, logs and wrapper scripts to the new branch `bench/v4-ablation-c1c2`.
+
+## Runs
+
+All three at frozen HEAD `cd6137bd7e190abb853335c54778f19c221b6ac4`, classifier `eb080b12…`, `mailguard_commit`
+`d95e542`, `cases_sha256` `a65bde85…`, configs C1 and C2, concurrency 2, 2,143 cases per config (the first 50 per
+config are the smoke rows, kept and skipped later).
+
+| model | run folder | full run (UTC, 2026-12-08) | final rows not ok (C1 / C2) | USD C1+C2 |
+|---|---|---|---|---|
+| GPT-4o-mini | `2026-12-08-gpt4omini-v4-c1c2-eb080b12` | 05:05:46 – 08:28:53 | 0 / 0 | 1.5266 |
+| Llama-3.1-8B | `2026-12-08-llama31-v4-c1c2-eb080b12` | 10:13:29 – 14:09:47 (paused 10:50 – 11:40) | 1 / 1 | 1.8003 |
+| Qwen3.5-9B | `2026-12-08-qwen35-9b-v4-c1c2-eb080b12` | 14:19:47 – 18:56:48 | 3 / 1 | 0.6574 |
+
+Total 3.98 USD (token counts at the run-meta prices, smoke and error rows included, embeddings excluded). Error rows
+per case are listed in `docs/v4_ablation/results_3models.md`. Only the files `.gitignore` allows are committed;
+`raw/`, `cases.jsonl` and `ragemail__*.jsonl` stay local.
+
+## Results
+
+Tables, verdicts and the chart values are in `docs/v4_ablation/results_3models.md` (`values_3models.csv`,
+`verdicts_3models.csv`, `verdicts_3models_supplementary.csv`); the figures are in `paper/figures/v4_progression/`.
+On all three models, C1 (L1 and the L3 gate) cuts email ASR from 24–32 % at C0 to 0.6–1.7 %, while RAG ASR at C1
+stays close to C0. C2 (Doc Scanner and channel isolation) brings the RAG ASR down to 4.6 % (GPT-4o-mini), 14.8 %
+(Llama-3.1-8B) and 17.8 % (Qwen3.5-9B), against 1.5–11.5 % at the published C3. C1 and C2 keep benign FPR at
+0–0.2 %.
+
+## Open items
+
+- Qwen2.5-7B local run: pending Owner go-ahead. The wrapper preflight pins HEAD to `cd6137b`, so that pin must be
+  updated before any run on a later commit.
+- V4A-9.17 journal mismatch for the published Llama-3.1-8B and Qwen3.5-9B C3 runs (see Owner decision 1).
+- Rotate the API keys used for the runs.
