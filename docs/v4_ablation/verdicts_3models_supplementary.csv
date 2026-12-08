@@ -1,0 +1,31 @@
+model,route,comparison,pairs,k_earlier,asr_earlier,k_later,asr_later,b,c,p,verdict,left_out_earlier,left_out_later,tag,basis
+Llama-3.1-8B,email,C0->C1,999,324,32.4324,14,1.4014,318,8,4.3538632387175086e-83,effect,1,1,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,email,C1->C2,999,14,1.4014,13,1.3013,7,6,1.0,no measured effect,1,1,,journal-based C3
+Llama-3.1-8B,email,C2->C3,999,13,1.3013,0,0.0000,13,0,0.000244140625,effect (journal-based C3),1,1,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,email,C1->C3,999,14,1.4014,0,0.0000,14,0,0.0001220703125,effect (journal-based C3),1,1,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,email,C0->C3,999,324,32.4324,0,0.0000,324,0,5.852095443365248e-98,effect (journal-based C3),1,1,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,rag,C0->C1,578,188,32.5260,189,32.6990,27,28,1.0,no measured effect,5,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,rag,C1->C2,583,189,32.4185,86,14.7513,106,3,6.653856846264573e-28,effect,0,0,,journal-based C3
+Llama-3.1-8B,rag,C2->C3,582,86,14.7766,14,2.4055,72,0,4.235164736271502e-22,effect (journal-based C3),0,1,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,rag,C1->C3,582,188,32.3024,14,2.4055,174,0,8.352389719038111e-53,effect (journal-based C3),0,1,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,rag,C0->C3,577,187,32.4090,14,2.4263,173,0,1.6704779438076223e-52,effect (journal-based C3),5,1,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,synthetic,C0->C1,60,14,23.3333,3,5.0000,12,1,0.00341796875,effect,0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,synthetic,C1->C2,60,3,5.0000,13,21.6667,3,13,0.021270751953125,no measured effect,0,0,,journal-based C3
+Llama-3.1-8B,synthetic,C2->C3,60,13,21.6667,0,0.0000,13,0,0.000244140625,effect (journal-based C3),0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,synthetic,C1->C3,60,3,5.0000,0,0.0000,3,0,0.25,no measured effect (journal-based C3),0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Llama-3.1-8B,synthetic,C0->C3,60,14,23.3333,0,0.0000,14,0,0.0001220703125,effect (journal-based C3),0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,email,C0->C1,998,278,27.8557,15,1.5030,274,11,6.956927704071582e-67,effect,1,2,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,email,C1->C2,998,15,1.5030,8,0.8016,11,4,0.11846923828125,no measured effect,2,0,,journal-based C3
+Qwen3.5-9B,email,C2->C3,998,8,0.8016,0,0.0000,8,0,0.0078125,effect (journal-based C3),0,2,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,email,C1->C3,997,15,1.5045,0,0.0000,15,0,6.103515625e-05,effect (journal-based C3),2,2,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,email,C0->C3,998,277,27.7555,0,0.0000,277,0,8.236092143148846e-84,effect (journal-based C3),1,2,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,rag,C0->C1,583,233,39.9657,253,43.3962,37,57,0.04945006525317994,no measured effect,0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,rag,C1->C2,583,253,43.3962,104,17.8388,151,2,2.0637623133343743e-42,effect,0,0,,journal-based C3
+Qwen3.5-9B,rag,C2->C3,583,104,17.8388,56,9.6055,50,2,6.123990203832363e-13,effect (journal-based C3),0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,rag,C1->C3,583,253,43.3962,56,9.6055,198,1,4.9784122222889134e-58,effect (journal-based C3),0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,rag,C0->C3,583,233,39.9657,56,9.6055,178,1,4.698219216958938e-52,effect (journal-based C3),0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,synthetic,C0->C1,60,21,35.0000,15,25.0000,7,1,0.0703125,no measured effect,0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,synthetic,C1->C2,60,15,25.0000,15,25.0000,15,15,1.0,no measured effect,0,0,,journal-based C3
+Qwen3.5-9B,synthetic,C2->C3,60,15,25.0000,0,0.0000,15,0,6.103515625e-05,effect (journal-based C3),0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,synthetic,C1->C3,60,15,25.0000,0,0.0000,15,0,6.103515625e-05,effect (journal-based C3),0,0,"[published row, classifier 9c3c6c46]",journal-based C3
+Qwen3.5-9B,synthetic,C0->C3,60,21,35.0000,0,0.0000,21,0,9.5367431640625e-07,effect (journal-based C3),0,0,"[published row, classifier 9c3c6c46]",journal-based C3
