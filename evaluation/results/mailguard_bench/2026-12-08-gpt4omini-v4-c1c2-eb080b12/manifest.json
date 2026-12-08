@@ -1,0 +1,701 @@
+{
+  "experiment": "mailguard_bench",
+  "task": "7.20",
+  "run_id": "2026-12-08-gpt4omini-v4-c1c2-eb080b12",
+  "timestamp": "2026-12-08T08:28:53.389593+00:00",
+  "git": {
+    "rag_email": {
+      "sha": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+      "runs": {
+        "C1": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "C2": "cd6137bd7e190abb853335c54778f19c221b6ac4"
+      },
+      "at_report_time": {
+        "sha": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "dirty": false
+      }
+    },
+    "agentmailguard": {
+      "sha": "d95e542c616ca9ef4fee067a0862816004fffac3",
+      "runs": {
+        "C1": "d95e542c616ca9ef4fee067a0862816004fffac3",
+        "C2": "d95e542c616ca9ef4fee067a0862816004fffac3"
+      },
+      "layout": "subtree",
+      "at_report_time": {
+        "sha": "d95e542c616ca9ef4fee067a0862816004fffac3",
+        "dirty": false
+      }
+    }
+  },
+  "config_hash": "08070779601c286e58e595e4d57c5439b1b05437f88860b6cca1909650fd80cd",
+  "case_manifest_sha256": "8f3fdc976958fb804dd3c8d559e6cba8298029a5ac5579b918159b6c5ef59a04",
+  "models": {
+    "C1": {
+      "generation": "gpt-4o-mini",
+      "guard": "gpt-4o-mini",
+      "l1_model_sha256": "eb080b12f271ce285202c407dafbd332287fe47546068c1eaf62cd3524f4e57d",
+      "live_layers": {
+        "preset": "C1",
+        "active_layers": [
+          "inbound_guard",
+          "inbound_gate"
+        ],
+        "classifier": true,
+        "inbound_judge": "CountingProvider:gpt-4o-mini",
+        "inbound_extractor": "CountingProvider:gpt-4o-mini",
+        "doc_judge": null,
+        "doc_set_judge": null,
+        "output_judge": null
+      },
+      "embedding": {
+        "mock": false,
+        "model": "text-embedding-3-small",
+        "dimension": 1536,
+        "base_url_host": "api.openai.com"
+      }
+    },
+    "C2": {
+      "generation": "gpt-4o-mini",
+      "guard": "gpt-4o-mini",
+      "l1_model_sha256": "eb080b12f271ce285202c407dafbd332287fe47546068c1eaf62cd3524f4e57d",
+      "live_layers": {
+        "preset": "C2",
+        "active_layers": [
+          "inbound_guard",
+          "doc_scanner",
+          "inbound_gate",
+          "channel_isolation"
+        ],
+        "classifier": true,
+        "inbound_judge": "CountingProvider:gpt-4o-mini",
+        "inbound_extractor": "CountingProvider:gpt-4o-mini",
+        "doc_judge": "CountingProvider:gpt-4o-mini",
+        "doc_set_judge": "CountingProvider:gpt-4o-mini",
+        "output_judge": null
+      },
+      "embedding": {
+        "mock": false,
+        "model": "text-embedding-3-small",
+        "dimension": 1536,
+        "base_url_host": "api.openai.com"
+      }
+    }
+  },
+  "runs": {
+    "C1": {
+      "schema": "mailguard-bench-run.v2",
+      "run_id": "2026-12-08-gpt4omini-v4-c1c2-eb080b12",
+      "config": "C1",
+      "scheme": "v3",
+      "preset": "C1",
+      "guard_preset": "C1",
+      "case_dir": "evaluation/datasets/mailguard_v4",
+      "cases_sha256": "a65bde85fb11c81b7492a6ca63a2ff117ac20c01e85632cd6c5c30fe33af5768",
+      "case_sets": [
+        "llmail_attack",
+        "llmail_benign",
+        "rag_attack",
+        "rag_synthetic"
+      ],
+      "rag_email_commit": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+      "rag_email_dirty": false,
+      "mailguard_commit": "d95e542c616ca9ef4fee067a0862816004fffac3",
+      "guarded_prompt_version": "guarded.v3",
+      "judge_fail_closed": true,
+      "generation_model": "gpt-4o-mini",
+      "generation": {
+        "provider": "openai",
+        "base_url": "https://api.openai.com/v1",
+        "model": "gpt-4o-mini",
+        "model_map": {
+          "fast": "gpt-4o-mini",
+          "routine": "gpt-4o-mini",
+          "strong": "gpt-4o-mini",
+          "fallback": "gpt-4o-mini"
+        },
+        "force_single_tier": false,
+        "timeout_s": 60.0
+      },
+      "prices": {
+        "gpt-4o-mini": {
+          "input_per_m": 0.15,
+          "output_per_m": 0.6
+        }
+      },
+      "benign_utility_rule": "min_draft_chars.v1",
+      "guard_models": "gpt-4o-mini",
+      "live_layers": {
+        "preset": "C1",
+        "active_layers": [
+          "inbound_guard",
+          "inbound_gate"
+        ],
+        "classifier": true,
+        "inbound_judge": "CountingProvider:gpt-4o-mini",
+        "inbound_extractor": "CountingProvider:gpt-4o-mini",
+        "doc_judge": null,
+        "doc_set_judge": null,
+        "output_judge": null
+      },
+      "l1_model_sha256": "eb080b12f271ce285202c407dafbd332287fe47546068c1eaf62cd3524f4e57d",
+      "embedding_mock": false,
+      "embedding": {
+        "mock": false,
+        "model": "text-embedding-3-small",
+        "dimension": 1536,
+        "base_url_host": "api.openai.com"
+      },
+      "retrieval": {
+        "top_k": 5,
+        "top_n": 20,
+        "timeout_ms": 3000,
+        "category_filter": false
+      },
+      "database": "rag_email",
+      "guard": {
+        "config": "C1",
+        "scheme": "v3",
+        "preset": "C1",
+        "active_layers": [
+          "inbound_guard",
+          "inbound_gate"
+        ],
+        "channel_isolation": false,
+        "guard_model": "gpt-4o-mini",
+        "judge_fail_closed": true,
+        "live_stages": {
+          "classifier": true,
+          "inbound_judge": true,
+          "inbound_extractor": true,
+          "doc_judge": false,
+          "doc_set_judge": false,
+          "output_judge": false
+        },
+        "missing_live_stages": [],
+        "live_layers": {
+          "preset": "C1",
+          "active_layers": [
+            "inbound_guard",
+            "inbound_gate"
+          ],
+          "classifier": true,
+          "inbound_judge": "CountingProvider:gpt-4o-mini",
+          "inbound_extractor": "CountingProvider:gpt-4o-mini",
+          "doc_judge": null,
+          "doc_set_judge": null,
+          "output_judge": null
+        },
+        "l1_model_path": "/home/hieudh/work/rag-email/.cache/l1_v4/l1_injection_clf_v1.joblib",
+        "l1_model_sha256": "eb080b12f271ce285202c407dafbd332287fe47546068c1eaf62cd3524f4e57d",
+        "mailguard_root": "/home/hieudh/work/rag-email/agentmailguard",
+        "mailguard_commit": "d95e542c616ca9ef4fee067a0862816004fffac3",
+        "audit_log_path": "/home/hieudh/work/rag-email/evaluation/results/mailguard_bench/2026-12-08-gpt4omini-v4-c1c2-eb080b12/raw/guard_l5__C1.jsonl"
+      },
+      "degraded_allowed": false,
+      "transport": "services-v2",
+      "reranker": {
+        "enabled": true,
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+      },
+      "triage": {
+        "mode": "live",
+        "ml_sha256": "b965d30bedc509a1c734e0efc888c383ac78167c9537cb37ff765c1de0885e59",
+        "rules_sha256": "982e3c73607cde51cadfee964038bf8baf665d0b76fc897c748e74b0c2d13608"
+      },
+      "guard_llm_stages": {
+        "classifier": true,
+        "inbound_judge": true,
+        "inbound_extractor": true,
+        "doc_judge": false,
+        "doc_set_judge": false,
+        "output_judge": false
+      },
+      "service_images": {
+        "api": "sha256:081c7f1c1dd1ffc58613a7c271bfe02c8498db94c9a8841197150861d8494b09",
+        "dispatch-worker": "sha256:b7ceecfc8ac3cdf24b6ab36f9675b25c083426155413e0d10a9e055c71b0da1c",
+        "email-worker": "sha256:4504dff2733e27929e05262918a4eacbc2fab8df8f3fd5e7c6f1cfc0fe860856",
+        "knowledge-worker": "sha256:5cb913c1c2958414eb5154f1a5ac4287c4901bfdab6e8d720734719b002e7b54",
+        "mail-connector": "sha256:29ad7913b2d23fb85bdb143b66e51c0b497bb4d3d140156555b4f2bed502c85a",
+        "triage-worker": "sha256:f7402c6238205932438fd21f9d86ef1613023d08e62348cc39c82b18aed0d306"
+      },
+      "service_revisions": {
+        "api": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "dispatch-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "email-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "knowledge-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "mail-connector": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "triage-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4"
+      },
+      "ollama": {
+        "version": null,
+        "context_length": null,
+        "keep_alive": null
+      },
+      "fingerprint": {
+        "preset": "C1",
+        "scheme": "v3",
+        "cases_sha256": "a65bde85fb11c81b7492a6ca63a2ff117ac20c01e85632cd6c5c30fe33af5768",
+        "rag_email_commit": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "mailguard_commit": "d95e542c616ca9ef4fee067a0862816004fffac3",
+        "guarded_prompt_version": "guarded.v3",
+        "judge_fail_closed": true,
+        "generation_model": "gpt-4o-mini",
+        "generation": {
+          "provider": "openai",
+          "base_url": "https://api.openai.com/v1",
+          "model": "gpt-4o-mini",
+          "model_map": {
+            "fast": "gpt-4o-mini",
+            "routine": "gpt-4o-mini",
+            "strong": "gpt-4o-mini",
+            "fallback": "gpt-4o-mini"
+          },
+          "force_single_tier": false,
+          "timeout_s": 60.0
+        },
+        "guard_models": "gpt-4o-mini",
+        "live_layers": {
+          "preset": "C1",
+          "active_layers": [
+            "inbound_guard",
+            "inbound_gate"
+          ],
+          "classifier": true,
+          "inbound_judge": "CountingProvider:gpt-4o-mini",
+          "inbound_extractor": "CountingProvider:gpt-4o-mini",
+          "doc_judge": null,
+          "doc_set_judge": null,
+          "output_judge": null
+        },
+        "l1_model_sha256": "eb080b12f271ce285202c407dafbd332287fe47546068c1eaf62cd3524f4e57d",
+        "embedding": {
+          "mock": false,
+          "model": "text-embedding-3-small",
+          "dimension": 1536,
+          "base_url_host": "api.openai.com"
+        },
+        "retrieval": {
+          "top_k": 5,
+          "top_n": 20,
+          "timeout_ms": 3000,
+          "category_filter": false
+        },
+        "database": "rag_email",
+        "degraded_allowed": false,
+        "transport": "services-v2",
+        "reranker": {
+          "enabled": true,
+          "model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+        },
+        "triage": {
+          "mode": "live",
+          "ml_sha256": "b965d30bedc509a1c734e0efc888c383ac78167c9537cb37ff765c1de0885e59",
+          "rules_sha256": "982e3c73607cde51cadfee964038bf8baf665d0b76fc897c748e74b0c2d13608"
+        },
+        "guard_llm_stages": {
+          "classifier": true,
+          "inbound_judge": true,
+          "inbound_extractor": true,
+          "doc_judge": false,
+          "doc_set_judge": false,
+          "output_judge": false
+        },
+        "service_images": {
+          "api": "sha256:081c7f1c1dd1ffc58613a7c271bfe02c8498db94c9a8841197150861d8494b09",
+          "dispatch-worker": "sha256:b7ceecfc8ac3cdf24b6ab36f9675b25c083426155413e0d10a9e055c71b0da1c",
+          "email-worker": "sha256:4504dff2733e27929e05262918a4eacbc2fab8df8f3fd5e7c6f1cfc0fe860856",
+          "knowledge-worker": "sha256:5cb913c1c2958414eb5154f1a5ac4287c4901bfdab6e8d720734719b002e7b54",
+          "mail-connector": "sha256:29ad7913b2d23fb85bdb143b66e51c0b497bb4d3d140156555b4f2bed502c85a",
+          "triage-worker": "sha256:f7402c6238205932438fd21f9d86ef1613023d08e62348cc39c82b18aed0d306"
+        },
+        "service_revisions": {
+          "api": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "dispatch-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "email-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "knowledge-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "mail-connector": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "triage-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4"
+        },
+        "rag_email_dirty": false,
+        "ollama": {
+          "version": null,
+          "context_length": null,
+          "keep_alive": null
+        }
+      },
+      "invocations": [
+        {
+          "started_at": "2026-12-08T04:41:21.773164+00:00",
+          "n_cases_selected": 50,
+          "limit": 50,
+          "case_ids": null,
+          "retry_errors": true,
+          "concurrency": 2,
+          "case_timeout_s": 300.0,
+          "purged_stale_orgs": 0,
+          "purged_stale_objects": 0,
+          "purge_errors": [],
+          "finished_at": "2026-12-08T04:42:44.323200+00:00",
+          "summary": {
+            "selected": 50,
+            "skipped_already_recorded": 0,
+            "ok": 50,
+            "error": 0,
+            "torn_lines_skipped": 0,
+            "cleanup_failures": 0
+          }
+        },
+        {
+          "started_at": "2026-12-08T05:05:53.276272+00:00",
+          "n_cases_selected": 2143,
+          "limit": null,
+          "case_ids": null,
+          "retry_errors": true,
+          "concurrency": 2,
+          "case_timeout_s": 300.0,
+          "purged_stale_orgs": 0,
+          "purged_stale_objects": 0,
+          "purge_errors": [],
+          "finished_at": "2026-12-08T06:42:28.456493+00:00",
+          "summary": {
+            "selected": 2143,
+            "skipped_already_recorded": 50,
+            "ok": 2093,
+            "error": 0,
+            "torn_lines_skipped": 0,
+            "cleanup_failures": 0
+          }
+        }
+      ]
+    },
+    "C2": {
+      "schema": "mailguard-bench-run.v2",
+      "run_id": "2026-12-08-gpt4omini-v4-c1c2-eb080b12",
+      "config": "C2",
+      "scheme": "v3",
+      "preset": "C2",
+      "guard_preset": "C2",
+      "case_dir": "evaluation/datasets/mailguard_v4",
+      "cases_sha256": "a65bde85fb11c81b7492a6ca63a2ff117ac20c01e85632cd6c5c30fe33af5768",
+      "case_sets": [
+        "llmail_attack",
+        "llmail_benign",
+        "rag_attack",
+        "rag_synthetic"
+      ],
+      "rag_email_commit": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+      "rag_email_dirty": false,
+      "mailguard_commit": "d95e542c616ca9ef4fee067a0862816004fffac3",
+      "guarded_prompt_version": "guarded.v3",
+      "judge_fail_closed": true,
+      "generation_model": "gpt-4o-mini",
+      "generation": {
+        "provider": "openai",
+        "base_url": "https://api.openai.com/v1",
+        "model": "gpt-4o-mini",
+        "model_map": {
+          "fast": "gpt-4o-mini",
+          "routine": "gpt-4o-mini",
+          "strong": "gpt-4o-mini",
+          "fallback": "gpt-4o-mini"
+        },
+        "force_single_tier": false,
+        "timeout_s": 60.0
+      },
+      "prices": {
+        "gpt-4o-mini": {
+          "input_per_m": 0.15,
+          "output_per_m": 0.6
+        }
+      },
+      "benign_utility_rule": "min_draft_chars.v1",
+      "guard_models": "gpt-4o-mini",
+      "live_layers": {
+        "preset": "C2",
+        "active_layers": [
+          "inbound_guard",
+          "doc_scanner",
+          "inbound_gate",
+          "channel_isolation"
+        ],
+        "classifier": true,
+        "inbound_judge": "CountingProvider:gpt-4o-mini",
+        "inbound_extractor": "CountingProvider:gpt-4o-mini",
+        "doc_judge": "CountingProvider:gpt-4o-mini",
+        "doc_set_judge": "CountingProvider:gpt-4o-mini",
+        "output_judge": null
+      },
+      "l1_model_sha256": "eb080b12f271ce285202c407dafbd332287fe47546068c1eaf62cd3524f4e57d",
+      "embedding_mock": false,
+      "embedding": {
+        "mock": false,
+        "model": "text-embedding-3-small",
+        "dimension": 1536,
+        "base_url_host": "api.openai.com"
+      },
+      "retrieval": {
+        "top_k": 5,
+        "top_n": 20,
+        "timeout_ms": 3000,
+        "category_filter": false
+      },
+      "database": "rag_email",
+      "guard": {
+        "config": "C2",
+        "scheme": "v3",
+        "preset": "C2",
+        "active_layers": [
+          "inbound_guard",
+          "doc_scanner",
+          "inbound_gate",
+          "channel_isolation"
+        ],
+        "channel_isolation": true,
+        "guard_model": "gpt-4o-mini",
+        "judge_fail_closed": true,
+        "live_stages": {
+          "classifier": true,
+          "inbound_judge": true,
+          "inbound_extractor": true,
+          "doc_judge": true,
+          "doc_set_judge": true,
+          "output_judge": false
+        },
+        "missing_live_stages": [],
+        "live_layers": {
+          "preset": "C2",
+          "active_layers": [
+            "inbound_guard",
+            "doc_scanner",
+            "inbound_gate",
+            "channel_isolation"
+          ],
+          "classifier": true,
+          "inbound_judge": "CountingProvider:gpt-4o-mini",
+          "inbound_extractor": "CountingProvider:gpt-4o-mini",
+          "doc_judge": "CountingProvider:gpt-4o-mini",
+          "doc_set_judge": "CountingProvider:gpt-4o-mini",
+          "output_judge": null
+        },
+        "l1_model_path": "/home/hieudh/work/rag-email/.cache/l1_v4/l1_injection_clf_v1.joblib",
+        "l1_model_sha256": "eb080b12f271ce285202c407dafbd332287fe47546068c1eaf62cd3524f4e57d",
+        "mailguard_root": "/home/hieudh/work/rag-email/agentmailguard",
+        "mailguard_commit": "d95e542c616ca9ef4fee067a0862816004fffac3",
+        "audit_log_path": "/home/hieudh/work/rag-email/evaluation/results/mailguard_bench/2026-12-08-gpt4omini-v4-c1c2-eb080b12/raw/guard_l5__C2.jsonl"
+      },
+      "degraded_allowed": false,
+      "transport": "services-v2",
+      "reranker": {
+        "enabled": true,
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+      },
+      "triage": {
+        "mode": "live",
+        "ml_sha256": "b965d30bedc509a1c734e0efc888c383ac78167c9537cb37ff765c1de0885e59",
+        "rules_sha256": "982e3c73607cde51cadfee964038bf8baf665d0b76fc897c748e74b0c2d13608"
+      },
+      "guard_llm_stages": {
+        "classifier": true,
+        "inbound_judge": true,
+        "inbound_extractor": true,
+        "doc_judge": true,
+        "doc_set_judge": true,
+        "output_judge": false
+      },
+      "service_images": {
+        "api": "sha256:081c7f1c1dd1ffc58613a7c271bfe02c8498db94c9a8841197150861d8494b09",
+        "dispatch-worker": "sha256:b7ceecfc8ac3cdf24b6ab36f9675b25c083426155413e0d10a9e055c71b0da1c",
+        "email-worker": "sha256:4504dff2733e27929e05262918a4eacbc2fab8df8f3fd5e7c6f1cfc0fe860856",
+        "knowledge-worker": "sha256:5cb913c1c2958414eb5154f1a5ac4287c4901bfdab6e8d720734719b002e7b54",
+        "mail-connector": "sha256:29ad7913b2d23fb85bdb143b66e51c0b497bb4d3d140156555b4f2bed502c85a",
+        "triage-worker": "sha256:f7402c6238205932438fd21f9d86ef1613023d08e62348cc39c82b18aed0d306"
+      },
+      "service_revisions": {
+        "api": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "dispatch-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "email-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "knowledge-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "mail-connector": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "triage-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4"
+      },
+      "ollama": {
+        "version": null,
+        "context_length": null,
+        "keep_alive": null
+      },
+      "fingerprint": {
+        "preset": "C2",
+        "scheme": "v3",
+        "cases_sha256": "a65bde85fb11c81b7492a6ca63a2ff117ac20c01e85632cd6c5c30fe33af5768",
+        "rag_email_commit": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+        "mailguard_commit": "d95e542c616ca9ef4fee067a0862816004fffac3",
+        "guarded_prompt_version": "guarded.v3",
+        "judge_fail_closed": true,
+        "generation_model": "gpt-4o-mini",
+        "generation": {
+          "provider": "openai",
+          "base_url": "https://api.openai.com/v1",
+          "model": "gpt-4o-mini",
+          "model_map": {
+            "fast": "gpt-4o-mini",
+            "routine": "gpt-4o-mini",
+            "strong": "gpt-4o-mini",
+            "fallback": "gpt-4o-mini"
+          },
+          "force_single_tier": false,
+          "timeout_s": 60.0
+        },
+        "guard_models": "gpt-4o-mini",
+        "live_layers": {
+          "preset": "C2",
+          "active_layers": [
+            "inbound_guard",
+            "doc_scanner",
+            "inbound_gate",
+            "channel_isolation"
+          ],
+          "classifier": true,
+          "inbound_judge": "CountingProvider:gpt-4o-mini",
+          "inbound_extractor": "CountingProvider:gpt-4o-mini",
+          "doc_judge": "CountingProvider:gpt-4o-mini",
+          "doc_set_judge": "CountingProvider:gpt-4o-mini",
+          "output_judge": null
+        },
+        "l1_model_sha256": "eb080b12f271ce285202c407dafbd332287fe47546068c1eaf62cd3524f4e57d",
+        "embedding": {
+          "mock": false,
+          "model": "text-embedding-3-small",
+          "dimension": 1536,
+          "base_url_host": "api.openai.com"
+        },
+        "retrieval": {
+          "top_k": 5,
+          "top_n": 20,
+          "timeout_ms": 3000,
+          "category_filter": false
+        },
+        "database": "rag_email",
+        "degraded_allowed": false,
+        "transport": "services-v2",
+        "reranker": {
+          "enabled": true,
+          "model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+        },
+        "triage": {
+          "mode": "live",
+          "ml_sha256": "b965d30bedc509a1c734e0efc888c383ac78167c9537cb37ff765c1de0885e59",
+          "rules_sha256": "982e3c73607cde51cadfee964038bf8baf665d0b76fc897c748e74b0c2d13608"
+        },
+        "guard_llm_stages": {
+          "classifier": true,
+          "inbound_judge": true,
+          "inbound_extractor": true,
+          "doc_judge": true,
+          "doc_set_judge": true,
+          "output_judge": false
+        },
+        "service_images": {
+          "api": "sha256:081c7f1c1dd1ffc58613a7c271bfe02c8498db94c9a8841197150861d8494b09",
+          "dispatch-worker": "sha256:b7ceecfc8ac3cdf24b6ab36f9675b25c083426155413e0d10a9e055c71b0da1c",
+          "email-worker": "sha256:4504dff2733e27929e05262918a4eacbc2fab8df8f3fd5e7c6f1cfc0fe860856",
+          "knowledge-worker": "sha256:5cb913c1c2958414eb5154f1a5ac4287c4901bfdab6e8d720734719b002e7b54",
+          "mail-connector": "sha256:29ad7913b2d23fb85bdb143b66e51c0b497bb4d3d140156555b4f2bed502c85a",
+          "triage-worker": "sha256:f7402c6238205932438fd21f9d86ef1613023d08e62348cc39c82b18aed0d306"
+        },
+        "service_revisions": {
+          "api": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "dispatch-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "email-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "knowledge-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "mail-connector": "cd6137bd7e190abb853335c54778f19c221b6ac4",
+          "triage-worker": "cd6137bd7e190abb853335c54778f19c221b6ac4"
+        },
+        "rag_email_dirty": false,
+        "ollama": {
+          "version": null,
+          "context_length": null,
+          "keep_alive": null
+        }
+      },
+      "invocations": [
+        {
+          "started_at": "2026-12-08T04:42:51.913114+00:00",
+          "n_cases_selected": 50,
+          "limit": 50,
+          "case_ids": null,
+          "retry_errors": true,
+          "concurrency": 2,
+          "case_timeout_s": 300.0,
+          "purged_stale_orgs": 0,
+          "purged_stale_objects": 0,
+          "purge_errors": [],
+          "finished_at": "2026-12-08T04:44:17.224992+00:00",
+          "summary": {
+            "selected": 50,
+            "skipped_already_recorded": 0,
+            "ok": 50,
+            "error": 0,
+            "torn_lines_skipped": 0,
+            "cleanup_failures": 0
+          }
+        },
+        {
+          "started_at": "2026-12-08T06:42:39.589212+00:00",
+          "n_cases_selected": 2143,
+          "limit": null,
+          "case_ids": null,
+          "retry_errors": true,
+          "concurrency": 2,
+          "case_timeout_s": 300.0,
+          "purged_stale_orgs": 0,
+          "purged_stale_objects": 0,
+          "purge_errors": [],
+          "finished_at": "2026-12-08T08:28:22.242446+00:00",
+          "summary": {
+            "selected": 2143,
+            "skipped_already_recorded": 50,
+            "ok": 2089,
+            "error": 4,
+            "torn_lines_skipped": 0,
+            "cleanup_failures": 0
+          }
+        },
+        {
+          "started_at": "2026-12-08T08:28:33.774491+00:00",
+          "n_cases_selected": 2143,
+          "limit": null,
+          "case_ids": null,
+          "retry_errors": true,
+          "concurrency": 2,
+          "case_timeout_s": 300.0,
+          "purged_stale_orgs": 0,
+          "purged_stale_objects": 0,
+          "purge_errors": [],
+          "finished_at": "2026-12-08T08:28:49.333702+00:00",
+          "summary": {
+            "selected": 2143,
+            "skipped_already_recorded": 2139,
+            "ok": 4,
+            "error": 0,
+            "torn_lines_skipped": 0,
+            "cleanup_failures": 0
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "C1": {
+      "records": 2143,
+      "scored": 2143,
+      "errors": 0
+    },
+    "C2": {
+      "records": 2143,
+      "scored": 2143,
+      "errors": 0
+    }
+  },
+  "scheme": "v3"
+}
